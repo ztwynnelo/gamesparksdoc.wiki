@@ -1,6 +1,7 @@
 The current implementation of level is as follows:
 
 Win - 100 exp
+
 Loss - 50 exp
 
 Every 1000 exp will yield a level up.
