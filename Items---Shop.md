@@ -36,3 +36,32 @@ Press `Insert` to insert the item into the database. Repeat and insert as many i
         - See `PopulateShop()` to see how the shop is populated from the received data. All the item data, including name, price, description, whether the player owns the item already etc. are accessible there.
 - `BuyItem(string shortCode)` - Given an item shortcode, checks if the current user has enough Tryllium to purchase the item, and if so, carries out the purchases, otherwise returns an error
     - note: as of now, the player can purchase the item even if they do not have the required level
+
+## In App Purchasing
+
+Firstly, enable In App Purchasing following the guide here: https://docs.unity3d.com/Manual/UnityIAPSettingUp.html
+
+Next, add your in-app products to iTunes Connect with these instructions: https://docs.unity3d.com/Manual/UnityIAPAppleConfiguration.html
+
+Set up sandbox testers following the above guide as well.
+
+Then go into GameSparks and add the in-app products to the GS systems like this: https://docs.gamesparks.com/tutorials/currencies--virtual-goods-and-achievements/managing-in-app-purchases.html#setting-up-a-virtual-good-for-purchasing-with-a-virtual-currency
+In `Type`, make sure to choose `Currency Pack` (for our purposes). When a currency pack is purchased, the amount automatically gets added to the user's balance.
+
+After all the above are set up, use the following script to access functions to make in app purchases:
+`Purchaser.cs` - Majority of the script is borrowed from Unity's official IAP guide: https://unity3d.com/learn/tutorials/topics/ads-analytics/integrating-unity-iap-your-game
+
+Here is a quick summary of the flow of what is happening during an in-app purchase:
+> The player requests a purchase to be made within the Game Client.
+The Game Client calls the Store API on the device to process the transaction.
+The Store API responds with a receipt.
+The Game Client sends the receipt through to the GameSparks platform.
+The GameSparks platform validates the receipt and adds the purchased Virtual Goods to the player's profile.
+
+Here are explanations of usage of the script:
+- `kProductIDConsumable` / `kProductIDNonConsumable` / `kProductIDSubscription` - replace with the product ID that you set up in iTunes Connect.
+- `kProductNameAppleSubscription` - replace with your app's bundle ID.
+- `GetVirtualGoodsRequest()` - returns a list of virtual goods that the current player has purchased. Mainly used for testing / validation purposes.
+    - `virtualGoods`: the virtual goods that the current player has purchased
+- `validatePurchase(string receipt)` - called within `PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs args)` after the purchase is made, for GameSparks to validate the receipt.
+    - See the `response` callback for info returned after a validation. You can do any updating / refreshing here to show the player's new balance.
