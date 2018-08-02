@@ -11,7 +11,7 @@ Click on "Insert" and enter items with the following format into the text box. T
 "description": "A simple wooden sword.",
 "character": "healer",
 "itemType": "weapon",
-"requiredExp": 1000,
+"requiredLevel": 2,
 "price": 0}
 ```
 Press `Insert` to insert the item into the database. Repeat and insert as many items as needed. These item descriptions can only be modified through this method and will not have any public API methods available. If any of these fields need to be modified, please inform Wynne on Slack - it's not complicated to modify them, just need to know exactly what needs to be changed.
@@ -22,7 +22,7 @@ Press `Insert` to insert the item into the database. Repeat and insert as many i
 
 - `GetPlayerDetails()` - get the current player's details
     - Response
-        - `exp`: the amount of exp the player has accumulated
+        - `level`: the level of the current player
         - `currency1`: the amount of Tryllium the player possesses
 - `GrantExperience(int expAmount)` - grants the current player a set amount of experience, mainly for testing purposes
     - `expAmount`: the amount of exp to grant
