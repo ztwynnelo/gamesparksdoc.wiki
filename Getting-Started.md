@@ -1,4 +1,4 @@
-# Getting started
+## Installing GameSparks SDK
 To get started hooking up to GameSparks, download and install GameSparks Unity SDK package according to instructions here: https://docs.gamesparks.com/sdk-center/unity.html
 
 ## Authentication
