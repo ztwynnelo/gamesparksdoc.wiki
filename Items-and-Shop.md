@@ -33,7 +33,13 @@ Press `Insert` to insert the item into the database. Repeat and insert as many i
     - `character`: same as above, except for items that are applicable to the specified character
     - Response
         - Items are returned as a `ShopItemsWrapper` object
-        - See `PopulateShop()` to see how the shop is populated from the received data. All the item data, including name, price, description, whether the player owns the item already etc. are accessible there.
+        - See `PopulateShop()` to see how the shop is populated from the received data.
+        - `name` (string): `shopItemsWrapper.shopItems [i].item.name`
+        - `description` (string): `shopItemsWrapper.shopItems [i].item.description`
+        - `requiredLevel` (int): `shopItemsWrapper.shopItems [i].item.requiredLevel.`
+        - `price` (int): `shopItemsWrapper.shopItems [i].item.price`
+        - `priceLocked` (bool) (when user doesn't have enough balance for the item): `shopItemsWrapper.shopItems [i].priceLocked`
+        - `alreadyOwned` (bool): `shopItemsWrapper.shopItems [i].alreadyOwned`
 - `BuyItem(string shortCode)` - Given an item shortcode, checks if the current user has enough Tryllium to purchase the item, and if so, carries out the purchases, otherwise returns an error
     - note: as of now, the player can purchase the item even if they do not have the required level
 
