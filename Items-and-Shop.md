@@ -53,13 +53,9 @@ After all the above are set up, use the following script to access functions to 
 
 Here is a quick summary of the flow of what is happening during an in-app purchase:
 > The player requests a purchase to be made within the Game Client.
-
 > The Game Client calls the Store API on the device to process the transaction.
-
 > The Store API responds with a receipt.
-
 > The Game Client sends the receipt through to the GameSparks platform.
-
 > The GameSparks platform validates the receipt and adds the purchased Virtual Goods to the player's profile.
 
 Here are explanations of usage of the script:
