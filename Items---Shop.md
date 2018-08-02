@@ -1,4 +1,4 @@
-## Items / Inventory
+## Adding item info to the database
 Firstly, you want to add items to the items database. This can be done by logging into GameSparks, make sure you're on Arena Heroes.
 
 Then click on "Data Explorer" on the left hand side bar. Under "Collections", click on "Metadata", then click on "meta.items".
@@ -15,6 +15,8 @@ Click on "Insert" and enter items with the following format into the text box. T
 "price": 0}
 ```
 Press `Insert` to insert the item into the database. Repeat and insert as many items as needed. These item descriptions can only be modified through this method and will not have any public API methods available. If any of these fields need to be modified, please inform Wynne on Slack - it's not complicated to modify them, just need to know exactly what needs to be changed.
+
+## Accessing the items / shop with API
 
 `ItemManager.cs` contains methods to retrieve player inventory, list shop items and buy items.
 
