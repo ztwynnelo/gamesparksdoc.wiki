@@ -23,6 +23,8 @@ Currently, within GameSparks, this is the flow of a simple matchmaking:
 # Matchmaking Algorithm
 Currently, we are only matching based on level. In future versions, we hope to use rank to further refine the matchmaking algo.
 
+The default matchmaking time is 60 seconds. If it fails after that period of time, it will return a _MatchNotFound_ message.
+
 # Usage
 Import MatchMakingManager.cs.
 
