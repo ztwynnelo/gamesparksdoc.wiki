@@ -20,6 +20,9 @@ Currently, within GameSparks, this is the flow of a simple matchmaking:
 8. Call _DeclareWinner_ in Unity to call _emitChallengeWon_ event in Cloud Code. This will end the challenge and a winner and a loser will be announced.
 9. The loser will receive _ChallengeLostMessage_ and the winner will receive _ChallengeWonMessage_. Both will run _processRank_ module in Cloud Code.
 
+# Matchmaking Algorithm
+Currently, we are only matching based on level. In future versions, we hope to use rank to further refine the matchmaking algo.
+
 # Usage
 Import MatchMakingManager.cs.
 
