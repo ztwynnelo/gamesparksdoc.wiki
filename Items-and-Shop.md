@@ -3,22 +3,26 @@ To add items, go to GameSparks' dashboard _Configurator_ => _Virtual Goods_
 
 Currency 1 = Tryllium
 
-_Short Code_: The string by which you want to identify this item
-_Name_: Any name for the item
-_Description_: Any description
-_Currency 1_: Enter how much Tryllium the item is supposed to cost
-_iOS Product ID_: This is only for in-app purchases with real money, otherwise leave blank.
-_Max Quantity_: Player won't be able to own more than this quantity of this item.
-_Tags_: Any extra info you want to tag onto the item
-_Type_: Leave as _Virtual Good_, unless it's a currency pack for IAP.
-_Property Set_: This is for when you want to tag on extra info for the item, otherwise leave blank.
-_Currency Costs_: This is for currency packs, otherwise leave blank.
+_Short Code_: The string by which you want to identify this item . 
+_Name_: Any name for the item  
+_Description_: Any description . 
+_Currency 1_: Enter how much Tryllium the item is supposed to cost . 
+_iOS Product ID_: This is only for in-app purchases with real money, otherwise leave blank.  
+_Max Quantity_: Player won't be able to own more than this quantity of this item.  
+_Tags_: Any extra info you want to tag onto the item . 
+_Type_: Leave as _Virtual Good_, unless it's a currency pack for IAP.  
+_Property Set_: This is for when you want to tag on extra info for the item, otherwise leave blank.  
+_Currency Costs_: This is for currency packs, otherwise leave blank.  
 
 # Buying items
 See SimpleItemManager.cs.
 
 Virtual Goods are returned as part of _AccountDetailsRequest_ as a JSON that looks like this:  
 `{"oneHundredTryllium":2,"woodenSword":1}`
+
+We use Json.Net to deserialize it. Please download and import into your project: https://assetstore.unity.com/packages/tools/input-management/json-net-for-unity-11347
+
+Before using the script, please add to the virtual goods list to make sure that it includes all the virtual goods' short codes, so it can be properly deserialized.
 
 
 # In App Purchasing
