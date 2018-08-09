@@ -1,49 +1,27 @@
-## Adding item info to the database
-Firstly, you want to add items to the items database. This can be done by logging into GameSparks, make sure you're on Arena Heroes.
+# Adding items
+To add items, go to GameSparks' dashboard _Configurator_ => _Virtual Goods_
 
-Then click on "Data Explorer" on the left hand side bar. Under "Collections", click on "Metadata", then click on "meta.items".
+Currency 1 = Tryllium
 
-Click on "Insert" and enter items with the following format into the text box. The `type` attribute should always be `Item` as below.
-```
-{"type": "Item",
-"shortCode": "woodenSword",
-"name": "Wooden Sword",
-"description": "A simple wooden sword.",
-"character": "healer",
-"itemType": "weapon",
-"requiredLevel": 2,
-"price": 0}
-```
-Press `Insert` to insert the item into the database. Repeat and insert as many items as needed. These item descriptions can only be modified through this method and will not have any public API methods available. If any of these fields need to be modified, please inform Wynne on Slack - it's not complicated to modify them, just need to know exactly what needs to be changed.
+_Short Code_: The string by which you want to identify this item
+_Name_: Any name for the item
+_Description_: Any description
+_Currency 1_: Enter how much Tryllium the item is supposed to cost
+_iOS Product ID_: This is only for in-app purchases with real money, otherwise leave blank.
+_Max Quantity_: Player won't be able to own more than this quantity of this item.
+_Tags_: Any extra info you want to tag onto the item
+_Type_: Leave as _Virtual Good_, unless it's a currency pack for IAP.
+_Property Set_: This is for when you want to tag on extra info for the item, otherwise leave blank.
+_Currency Costs_: This is for currency packs, otherwise leave blank.
 
-## Accessing the items / shop with API
+# Buying items
+See SimpleItemManager.cs.
 
-`ItemManager.cs` contains methods to retrieve player inventory, list shop items and buy items.
+Virtual Goods are returned as part of _AccountDetailsRequest_ as a JSON that looks like this:  
+`{"oneHundredTryllium":2,"woodenSword":1}`
 
-- `GetPlayerDetails()` - get the current player's details
-    - Response
-        - `level`: the level of the current player
-        - `currency1`: the amount of Tryllium the player possesses
-- `GrantExperience(int expAmount)` - grants the current player a set amount of experience, mainly for testing purposes
-    - `expAmount`: the amount of exp to grant
-- `GrantTryllium(int amount)` - grants the current player a set amount of Tryllium, mainly for testing purposes
-    - `amount`: the amount of Tryllium to grant
-- `GetItems(string itemType, string character)` - show the shop items available
-    - `itemType`: enter a name of itemType to only show items that fit the itemType, or enter an empty string to show all items.
-    - `character`: same as above, except for items that are applicable to the specified character
-    - Response
-        - Items are returned as a `ShopItemsWrapper` object
-        - See `PopulateShop()` to see how the shop is populated from the received data.
-        - `name` (string): `shopItemsWrapper.shopItems [i].item.name`
-        - `description` (string): `shopItemsWrapper.shopItems [i].item.description`
-        - `requiredLevel` (int): `shopItemsWrapper.shopItems [i].item.requiredLevel.`
-        - `price` (int): `shopItemsWrapper.shopItems [i].item.price`
-        - `priceLocked` (bool) (when user doesn't have enough balance for the item): `shopItemsWrapper.shopItems [i].priceLocked`
-        - `alreadyOwned` (bool): `shopItemsWrapper.shopItems [i].alreadyOwned`
-- `BuyItem(string shortCode)` - Given an item shortcode, checks if the current user has enough Tryllium to purchase the item, and if so, carries out the purchases, otherwise returns an error
-    - note: as of now, the player can purchase the item even if they do not have the required level
 
-## In App Purchasing
+# In App Purchasing
 
 Firstly, enable In App Purchasing following the guide here: https://docs.unity3d.com/Manual/UnityIAPSettingUp.html
 
