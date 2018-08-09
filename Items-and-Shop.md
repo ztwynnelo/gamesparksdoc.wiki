@@ -1,7 +1,7 @@
 # Adding items
 To add items, go to GameSparks' dashboard _Configurator_ => _Virtual Goods_
 
-Currency 1 = Tryllium
+_Currency 1_ is what we use to store Tryllium information
 
 _Short Code_: The string by which you want to identify this item\
 _Name_: Any name for the item\
