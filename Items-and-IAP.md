@@ -49,7 +49,12 @@ Here is a quick summary of the flow of what is happening during an in-app purcha
 Here are explanations of usage of the script:
 - `kProductIDConsumable` / `kProductIDNonConsumable` / `kProductIDSubscription` - replace with the product ID that you set up in iTunes Connect.
 - `kProductNameAppleSubscription` - replace with your app's bundle ID.
-- `GetVirtualGoodsRequest()` - returns a list of virtual goods that the current player has purchased. Mainly used for testing / validation purposes.
-    - `virtualGoods`: the virtual goods that the current player has purchased
+- `BuyConsumable()` - will trigger a buy request for `kProductIDConsumable`
+- `BuyNonConsuamble()` - will trigger a buy request for `kProductIDNonConsumable`
+- `BuySubscription()` - will trigger a buy request for `kProductIDSubscription`
 - `validatePurchase(string receipt)` - called within `PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs args)` after the purchase is made, for GameSparks to validate the receipt.
     - See the `response` callback for info returned after a validation. You can do any updating / refreshing here to show the player's new balance.
+- `RestorePurchases()` - call this to restore purchases previously made by the customer.
+
+
+If you want to run a test purchase in the example app, make sure the bundle identifier in Xcode is set to `com.zyetric.TestPurchase` and that the consumable's product ID is `com.zyetric.trypurchase.100tryllium`.
