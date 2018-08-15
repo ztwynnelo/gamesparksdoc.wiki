@@ -6,4 +6,6 @@ Then run `LogEvent(string eventName)`, with the event name `tWitnessed` and `tEa
 
 After the game is over, run `SendLogsToServer()` to send the logs to the server for scrubbing.
 
+Currently the only events that are scrubbable are `tWitnessed` and `tEarned`. The only stats saved are `avgTEarned` and `maxTEarned`.
+
 
