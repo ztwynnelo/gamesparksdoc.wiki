@@ -59,6 +59,6 @@ Here are explanations of usage of the script:
 
 If you want to run a test purchase in the example app, make sure the bundle identifier in Xcode is set to `com.zyetric.TestPurchase` and that the consumable's product ID is `com.zyetric.trypurchase.100tryllium`.
 
-You can use the sandbox account that I have set up:\
+To make the test purchase, you can use the sandbox account that I have set up:\
 Apple ID: mandy3188@gmail.com\
-PW: CandyPapa123\
+PW: CandyPapa123
