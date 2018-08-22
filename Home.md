@@ -1,7 +1,7 @@
 Welcome to the GameSparks Doc wiki!
 
 ### v0.1.2 - Aug 21st 2018
-- Added matchmaking where rank will be secondary matcher.
+- Added matchmaking where rank will be secondary factor.
 
 ### v0.1.1 - Aug 17th 2018
 - In `PlayerManager.cs`
